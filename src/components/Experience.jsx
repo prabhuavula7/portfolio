@@ -3,10 +3,25 @@ import React, { useState, useRef, useEffect } from 'react';
 const Experience = () => {
   const experiences = [
     {
+      id: 7,
+      company: "Clearsulting",
+      role: "Consulting Analyst, Order to Cash",
+      duration: "Sep 2026 - Present",
+      achievements: [
+        "Embedded as the technical point of contact between enterprise finance teams and the delivery team, turning Order to Cash requirements into live HighRadius configurations.",
+        "Run discovery and design workshops, then stay through implementation, deployment, cutover, and hypercare.",
+        "Took cash posting to ~85% automation for an enterprise client, cutting overall client effort ~40%, by configuring and validating test and production environments before go-live. Collections is at ~73% automation, with Credit underway.",
+        "Supporting an ERP migration to a new cloud instance, making the module changes so Cash Application, Credit, and Collections keep working on the other side.",
+        "Ran nearly a quarter million production scripts against client databases to prove data integrity through the migration, in systems the team did not design.",
+        "Wrote Python to automate audits and mine client data, presented the findings to clients, and helped drive firmwide AI adoption, from awareness through building internal and external tools."
+      ],
+      technologies: ["HighRadius", "Order to Cash", "SQL", "Python", "ERP Migration", "Client Workshops", "Data Validation", "AI Adoption"],
+    },
+    {
       id: 1,
       company: "ActionAtlas Inc.",
       role: "Founding Full Stack Developer",
-      duration: "Aug 2025 - Present",
+      duration: "Aug 2025 - Sep 2026",
       location: "Bellevue, WA",
       achievements: [
         "Built and shipped core full-stack functionality for ActionAtlas's AWS-backed creative-ops platform, delivering major product modules (projects, budgets, freelancers, workflows) while improving UI performance and reliability.",
@@ -49,11 +64,15 @@ const Experience = () => {
     {
       id: 4,
       company: "HighRadius Corporation",
-      role: "Software Consultant",
+      role: "Functional Consultant",
       duration: "Feb 2021 - Dec 2022",
       location: "Hyderabad, India",
       achievements: [
-        "As a Software Consultant for the Cash Application module, I focused on AI/ML-enabled solutions. I designed and deployed automation solutions to automate 85% of remittance data extraction, reducing manual processing time by 65% for 10,000+ monthly documents across global clients. Developed predictive models that improved cash application matching accuracy to 88%, resolving thousands of payment mismatches and accelerating financial reconciliations. Engineered real-time discrepancy detection systems to reduce unprocessed payment disputes by 55% and automated ERP reconciliations (SAP/Oracle), cutting processing time by 50% while achieving 97% accuracy in multi-currency environments. Led cross-functional teams in end-to-end SaaS implementations, integrating AI solutions with enterprise systems (e.g., Spark, GCP) and optimizing data pipelines to align with business workflows. My expertise lies in ML models, refining data infrastructure, and delivering technical solutions that efficiently bridge complex systems."
+        "Functional Consultant for the Cash Application module, focused on AI/ML-enabled solutions.",
+        "Designed and deployed automation that handled ~70% of remittance data extraction, reducing manual processing time by 65% for 10,000+ monthly documents across global clients.",
+        "Developed predictive models that improved cash application matching accuracy to 88%, resolving thousands of payment mismatches and accelerating financial reconciliations.",
+        "Engineered real-time discrepancy detection to reduce unprocessed payment disputes by 55%, and automated ERP reconciliations (SAP/Oracle), cutting processing time by 50% at 97% accuracy in multi-currency environments.",
+        "Led cross-functional teams in end-to-end SaaS implementations, integrating AI solutions with enterprise systems (e.g., Spark, GCP) and optimizing data pipelines to fit client business workflows."
       ],
       technologies: ["GCP", "Python", "SQL", "SAP", "Oracle", "Consulting", "Software Project Management", "Computer Vision"],
       logo: "🏢",
@@ -101,6 +120,7 @@ const Experience = () => {
   }, [selectedIndex]);
 
   const logoFor = (company) => {
+    if (company === 'Clearsulting') return '/logos/clearsulting.jpeg';
     if (company === 'Accessifiers Organization') return '/logos/accessifiers.jpeg';
     if (company === 'ActionAtlas Inc.') return '/logos/actionatlas.jpeg';
     if (company === 'Hack for LA') return '/logos/hackforla.png';
@@ -161,7 +181,7 @@ const Experience = () => {
                     </div>
                     <div className="flex-1">
                       <h3 className="text-xl md:text-2xl font-bold text-heading">{exp.role} <span className="text-sm md:text-base font-medium text-accent">@ {exp.company}</span></h3>
-                      <div className="text-sm text-content opacity-80 mt-1">{exp.location} | {exp.duration}</div>
+                      <div className="text-sm text-content opacity-80 mt-1">{[exp.location, exp.duration].filter(Boolean).join(' | ')}</div>
                     </div>
                   </div>
 
